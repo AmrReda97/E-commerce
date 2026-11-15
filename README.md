@@ -4,7 +4,7 @@
 
 This project is a relational database for a simple e-commerce system, built using **PostgreSQL**.
 
-It manages customers, products, categories, and orders. It also includes SQL queries for generating useful business reports, searching products, and analyzing sales data.
+It manages customers, products, categories, and orders. It also includes SQL queries for generating useful business reports, searching products, and generating personalized product recommendations.
 
 ## 🛠️ Technologies Used
 
@@ -45,16 +45,14 @@ Generates a report for a specific date, including:
 
 ### 2. Top-Selling Products
 
-Retrieves products ranked by the number of units sold.
+Retrieves products ranked by the number of units sold within a specified period.
 
 The report includes:
 
 - Product name.
+- Product description.
 - Category name.
 - Total units sold.
-- Total revenue.
-
-Supports filtering by product category to analyze top-selling products within a specific category.
 
 ### 3. Customer Spending Report
 
@@ -78,18 +76,20 @@ The search includes:
 
 Uses PostgreSQL's `ILIKE` operator to perform case-insensitive searches.
 
-### 5. Top-Selling Products by Category (All Time)
+### 5. Personalized Product Recommendations
 
-Retrieves products ranked by their total units sold across all available order history.
+Recommends popular products that the selected customer has not purchased yet.
 
-The report includes:
+The query:
 
-- Product name.
-- Category name.
-- Total units sold.
-- Total revenue.
+- Calculates product popularity globally across all customers.
+- Ranks products based on their total quantity sold.
+- Uses total revenue as a secondary sorting criterion when products have equal quantities sold.
+- Filters recommendations by product category.
+- Excludes products already purchased by the selected customer.
+- Returns one result per product.
 
-Uses a Common Table Expression (CTE) with `WITH` to organize the aggregated sales data and allows filtering by category.
+Uses Common Table Expressions (CTEs) to separate global sales aggregation from customer purchase history.
 
 ## 📚 SQL Concepts Practiced
 
@@ -100,11 +100,16 @@ Uses a Common Table Expression (CTE) with `WITH` to organize the aggregated sale
 - Aggregate functions (`SUM`, `COUNT`)
 - GROUP BY and HAVING
 - Common Table Expressions (CTEs) using `WITH`
+- DISTINCT
+- Subqueries
+- NOT IN
 - Date and time filtering
 - String searching using `LIKE` and `ILIKE`
 - String concatenation
 - SQL constraints
 - Primary and foreign keys
+- Customer-specific filtering
+- Product recommendation queries
 
 ## 🚀 Getting Started
 
