@@ -18,7 +18,7 @@ commit;
 
 -- ------------------------------------------------------------------------------------------------
 
--- 2 transaction to lock fild "quantity" with prodcut_id = 211 from being updated
+-- 2 transaction to lock the entire row with prodcut_id = 211 from being updated
 
 begin;
 
