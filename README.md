@@ -91,6 +91,31 @@ The query:
 
 Uses Common Table Expressions (CTEs) to separate global sales aggregation from customer purchase history.
 
+## 🔐 Database Transactions & Concurrency
+
+Practiced transaction-based row locking to prevent conflicting updates when multiple transactions access the same product concurrently.
+
+### Row-Level Locking with `FOR UPDATE`
+
+PostgreSQL's `SELECT ... FOR UPDATE` locks the matching **row**, even when the query selects only one column. PostgreSQL does not provide native column-level locks.
+
+Example:
+
+```sql
+BEGIN;
+
+SELECT stock_quantity
+FROM "Product"
+WHERE id = 211
+FOR UPDATE;
+
+-- Perform the required checks and updates here.
+
+COMMIT;
+```
+
+The row lock remains active until the transaction ends with `COMMIT` or `ROLLBACK`. This allows related operations to be performed safely within the same transaction.
+
 ## 📚 SQL Concepts Practiced
 
 - SELECT statements
@@ -101,7 +126,7 @@ Uses Common Table Expressions (CTEs) to separate global sales aggregation from c
 - GROUP BY and HAVING
 - Common Table Expressions (CTEs) using `WITH`
 - DISTINCT
-- Subqueries
+- Subqueries, including `IN`, `EXISTS`, and correlated subqueries
 - NOT IN
 - Date and time filtering
 - String searching using `LIKE` and `ILIKE`
@@ -110,6 +135,20 @@ Uses Common Table Expressions (CTEs) to separate global sales aggregation from c
 - Primary and foreign keys
 - Customer-specific filtering
 - Product recommendation queries
+- Single-column and composite indexes
+- Transactions using `BEGIN`, `COMMIT`, and `ROLLBACK`
+- Row-level locking using `SELECT ... FOR UPDATE`
+
+## 📖 Additional Database Concepts Studied
+
+The following concepts were also covered as part of the database learning process:
+
+- **Views:** Reusable query definitions that present data as virtual tables.
+- **Materialized Views:** Persisted query results that can be refreshed when updated data is needed.
+- **Stored Procedures and Functions:** Reusable database routines for executing logic inside PostgreSQL.
+- **Triggers:** Database actions that execute automatically in response to events such as `INSERT`, `UPDATE`, or `DELETE`.
+- **Physical Database Tuning:** Improving query and data-access performance through indexes and other database-level techniques.
+- **Concurrency Control:** Managing simultaneous database operations using transactions and locks.
 
 ## 🚀 Getting Started
 
@@ -121,4 +160,4 @@ Uses Common Table Expressions (CTEs) to separate global sales aggregation from c
 
 ## 🎯 Project Goals
 
-The main goal of this project is to practice relational database design and develop practical SQL skills by solving real-world e-commerce reporting requirements.
+The main goal of this project is to practice relational database design and develop practical SQL skills by solving real-world e-commerce reporting requirements. The project also serves as a learning environment for advanced SQL concepts, indexing, transactions, and database concurrency.
