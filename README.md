@@ -98,22 +98,6 @@ Practiced transaction-based row locking to prevent conflicting updates when mult
 ### Row-Level Locking with `FOR UPDATE`
 
 PostgreSQL's `SELECT ... FOR UPDATE` locks the matching **row**, even when the query selects only one column. PostgreSQL does not provide native column-level locks.
-
-Example:
-
-```sql
-BEGIN;
-
-SELECT stock_quantity
-FROM "Product"
-WHERE id = 211
-FOR UPDATE;
-
--- Perform the required checks and updates here.
-
-COMMIT;
-```
-
 The row lock remains active until the transaction ends with `COMMIT` or `ROLLBACK`. This allows related operations to be performed safely within the same transaction.
 
 ## 📚 SQL Concepts Practiced
